@@ -1,526 +1,743 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>The Passaic Heat Mine</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102f32">
+<title>The Passaic Heat Mine — Visual Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
 
 <style>
-  :root {
-    --ink: #17211d;
-    --river: #1f6f78;
-    --river-dark: #174f56;
-    --cream: #f6f0e4;
-    --paper: #fffdf8;
-    --rust: #b95635;
-    --gold: #e3b653;
-    --muted: #6b756f;
-    --line: rgba(23,33,29,.14);
+:root {
+  --navy: #102f32;
+  --deep: #0d292c;
+  --teal: #1d6266;
+  --mint: #bde4d8;
+  --cream: #f8f7f2;
+  --ink: #1a302f;
+  --muted: #637371;
+  --line: #dce4df;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: "DM Sans", Arial, sans-serif;
+}
+
+a { color: inherit; }
+
+.topbar {
+  background: #0c292c;
+  color: white;
+  border-bottom: 1px solid #ffffff23;
+}
+
+.top-inner {
+  max-width: 1220px;
+  margin: auto;
+  padding: 18px 34px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+}
+
+.brand {
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.toplinks {
+  display: flex;
+  gap: 24px;
+}
+
+.toplinks a {
+  font-size: 12px;
+  text-decoration: none;
+  font-weight: 700;
+  color: #d7e8e4;
+}
+
+.hero {
+  background: radial-gradient(
+    ellipse at 87% 47%,
+    #286e70 0%,
+    #18494c 36%,
+    #103235 73%
+  );
+  color: white;
+}
+
+.hero-inner {
+  max-width: 1220px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.25fr .75fr;
+  gap: 35px;
+  align-items: center;
+  padding: 62px 34px 65px;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .2em;
+  color: var(--mint);
+}
+
+.hero h1 {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(62px, 7vw, 100px);
+  line-height: .97;
+  letter-spacing: -.045em;
+  margin: 20px 0;
+}
+
+.hero h1 em {
+  color: var(--mint);
+}
+
+.dek {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: clamp(22px, 2.1vw, 29px);
+  line-height: 1.26;
+  color: #e5f1ee;
+  max-width: 710px;
+}
+
+.byline {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  color: #b6d7d1;
+  margin-top: 21px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 49px;
+  border-radius: 50px;
+  padding: 13px 21px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.button.primary {
+  background: var(--mint);
+  color: #133336;
+}
+
+.button.outline {
+  border: 1px solid #bcd8d0a0;
+  color: white;
+}
+
+.patrick-wrap {
+  max-width: 285px;
+  width: 100%;
+  margin: auto;
+}
+
+.patrick-card {
+  background: #ffffffed;
+  border-radius: 25px;
+  padding: 14px;
+  transform: rotate(1deg);
+  box-shadow: 0 28px 60px #001d2047;
+}
+
+.patrick-card img {
+  display: block;
+  width: 100%;
+  height: 230px;
+  object-fit: contain;
+}
+
+.metric-band {
+  background: #e9f1ed;
+  border-bottom: 1px solid #d5e2db;
+}
+
+.metrics {
+  max-width: 1220px;
+  margin: auto;
+  padding: 17px 34px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.metric {
+  padding: 8px 24px;
+  border-right: 1px solid #c9d8d1;
+}
+
+.metric:first-child { padding-left: 0; }
+.metric:last-child { border: 0; }
+
+.metric strong {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(33px, 3.4vw, 48px);
+  color: #184b4d;
+}
+
+.metric span {
+  display: block;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #526965;
+  margin-top: 10px;
+}
+
+.content {
+  max-width: 1220px;
+  margin: auto;
+  padding: 0 34px;
+}
+
+.section {
+  padding: 48px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.kicker {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .2em;
+  color: #367579;
+  margin-bottom: 18px;
+}
+
+.section h2 {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: clamp(35px, 4.1vw, 53px);
+  font-weight: 400;
+  line-height: 1.06;
+  margin: 0 0 18px;
+}
+
+.lede {
+  max-width: 750px;
+  color: #566966;
+  font-size: 15px;
+  line-height: 1.55;
+  margin: 0 0 23px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.step {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  padding: 21px 22px;
+  min-height: 165px;
+}
+
+.step .num {
+  font-size: 12px;
+  letter-spacing: .15em;
+  color: #397e80;
+  font-weight: 800;
+}
+
+.step h3 {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-weight: 400;
+  font-size: 26px;
+  margin: 12px 0 8px;
+}
+
+.step p {
+  color: #60716e;
+  line-height: 1.6;
+  font-size: 14px;
+  margin: 0;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.feature {
+  border-radius: 18px;
+  padding: 25px;
+}
+
+.feature.light {
+  background: #e7eee8;
+}
+
+.feature.dark {
+  background: #153a3d;
+  color: white;
+}
+
+.feature .small {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .17em;
+  color: #4e8a84;
+}
+
+.feature.dark .small {
+  color: #b9ded3;
+}
+
+.feature h3 {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: 29px;
+  font-weight: 400;
+  margin: 12px 0;
+}
+
+.feature p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #536863;
+}
+
+.feature.dark p {
+  color: #d0e2dc;
+}
+
+.quote {
+  background: linear-gradient(130deg, #0d292c, #21666a);
+  color: white;
+  padding: 52px 34px;
+  text-align: center;
+}
+
+.quote-inner {
+  max-width: 920px;
+  margin: auto;
+}
+
+.quote .kicker {
+  color: var(--mint);
+}
+
+.quote p {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: clamp(27px, 3.5vw, 44px);
+  line-height: 1.23;
+  margin: 25px 0;
+}
+
+.quote em {
+  color: var(--mint);
+}
+
+.cta {
+  padding: 40px 34px;
+}
+
+.cta-inner {
+  max-width: 1220px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.cta h2 {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: clamp(30px, 3.4vw, 43px);
+  font-weight: 400;
+  margin: 0 0 12px;
+}
+
+.cta p {
+  color: #657773;
+  line-height: 1.6;
+}
+
+.cta .button {
+  background: #173f42;
+  color: white;
+  white-space: nowrap;
+}
+
+.footer {
+  background: #0c292c;
+  color: #d1e4df;
+  padding: 22px 34px;
+}
+
+.footer-inner {
+  max-width: 1220px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  font-size: 12px;
+}
+
+.footer a {
+  color: #d1e4df;
+}
+
+.source-links {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  font-size: 11px;
+}
+
+@media (max-width: 850px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+    padding: 48px 24px;
+    gap: 28px;
   }
 
-  * { box-sizing: border-box; }
-
-  body {
-    margin: 0;
-    background: linear-gradient(180deg, #f7f2e8 0%, #efe8da 100%);
-    color: var(--ink);
-    font-family: Inter, Arial, sans-serif;
+  .patrick-wrap {
+    max-width: 260px;
   }
 
-  .page {
-    width: min(1160px, calc(100% - 28px));
-    margin: 22px auto;
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 28px;
-    overflow: hidden;
-    box-shadow: 0 24px 70px rgba(34,43,38,.12);
+  .metrics,
+  .steps,
+  .two-col {
+    grid-template-columns: 1fr;
   }
 
-  .hero {
-    display: grid;
-    grid-template-columns: 1.2fr .8fr;
-    gap: 34px;
-    align-items: center;
-    padding: 58px;
-    min-height: 560px;
-  }
-
-  .eyebrow {
-    display: inline-block;
-    padding: 7px 11px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: .11em;
-    text-transform: uppercase;
-    color: var(--river-dark);
-  }
-
-  h1 {
-    margin: 18px 0 10px;
-    font-size: clamp(48px, 7vw, 94px);
-    line-height: .9;
-    letter-spacing: -.055em;
-  }
-
-  .sub {
-    max-width: 700px;
-    font-family: Georgia, serif;
-    font-size: clamp(20px, 2.2vw, 30px);
-    line-height: 1.25;
-    color: #3e4a44;
-  }
-
-  .hero-note {
-    margin-top: 26px;
-    padding: 10px 13px;
-    border-left: 4px solid var(--rust);
-    font-weight: 750;
-    background: rgba(185,86,53,.07);
-  }
-
-  .patrick-card {
-    width: min(100%, 360px);
-    margin: auto;
-    transform: rotate(1.5deg);
-    border: 1px solid var(--line);
-    border-radius: 24px;
-    padding: 16px;
-    background: white;
-    box-shadow: 0 18px 44px rgba(23,33,29,.13);
-  }
-
-  .patrick-card img {
-    width: 100%;
-    border-radius: 16px;
-  }
-
-  .patrick-caption {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 10px;
-    font-weight: 850;
-    font-size: 18px;
-  }
-
-  .patrick-caption span:last-child {
-    color: var(--rust);
-    font-family: Georgia, serif;
-    font-style: italic;
+  .metric {
+    border-right: 0;
+    border-bottom: 1px solid #c9d8d1;
+    padding: 20px 0;
   }
 
   .section {
-    padding: 52px 58px;
-    border-top: 1px solid var(--line);
+    padding: 43px 0;
   }
 
-  .section h2 {
-    margin: 0 0 10px;
-    font-size: clamp(32px, 4vw, 54px);
+  .cta-inner {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
-  .section-lede {
-    max-width: 800px;
-    margin-bottom: 30px;
-    font-size: 18px;
-    color: var(--muted);
-    line-height: 1.55;
+  .footer-inner {
+    flex-direction: column;
   }
-
-  .flow {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr auto 1fr;
-    gap: 14px;
-    align-items: stretch;
-  }
-
-  .step {
-    padding: 24px;
-    border: 1px solid var(--line);
-    border-radius: 22px;
-    background: white;
-  }
-
-  .step .num {
-    font-size: 12px;
-    font-weight: 900;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    color: var(--river);
-  }
-
-  .step strong {
-    display: block;
-    margin-top: 8px;
-    font-size: 26px;
-  }
-
-  .step p {
-    color: var(--muted);
-    line-height: 1.4;
-  }
-
-  .arrow {
-    align-self: center;
-    font-size: 31px;
-    color: var(--rust);
-    font-weight: 900;
-  }
-
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-  }
-
-  .stat {
-    padding: 28px 24px;
-    border-radius: 22px;
-    border: 1px solid var(--line);
-    background: white;
-  }
-
-  .big {
-    display: block;
-    font-size: clamp(38px, 5vw, 66px);
-    line-height: .95;
-    font-weight: 950;
-  }
-
-  .stat p {
-    color: var(--muted);
-    line-height: 1.4;
-  }
-
-  .split {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px;
-  }
-
-  .panel {
-    padding: 28px;
-    border-radius: 22px;
-    border: 1px solid var(--line);
-    background: white;
-  }
-
-  .panel.catch {
-    background: #231f1d;
-    color: #fffaf1;
-  }
-
-  .panel h3 {
-    margin-top: 0;
-    font-size: 27px;
-  }
-
-  .panel p {
-    line-height: 1.55;
-  }
-
-  .quote {
-    padding: 62px 58px;
-    background: var(--river-dark);
-    color: white;
-    text-align: center;
-  }
-
-  .quote p {
-    max-width: 930px;
-    margin: auto;
-    font-family: Georgia, serif;
-    font-size: clamp(27px, 4vw, 48px);
-    line-height: 1.16;
-  }
-
-  .quote strong {
-    color: #fff3c3;
-  }
-
-  .cta {
-    display: flex;
-    justify-content: space-between;
-    gap: 26px;
-    align-items: center;
-    padding: 34px 58px;
-  }
-
-  .cta small {
-    display: block;
-    margin-top: 5px;
-    color: var(--muted);
-  }
-
-  .button {
-    text-decoration: none;
-    padding: 13px 18px;
-    border-radius: 999px;
-    background: var(--rust);
-    color: white;
-    font-weight: 850;
-  }
-
-  .sources {
-    padding: 22px 58px 30px;
-    border-top: 1px solid var(--line);
-    font-size: 12px;
-    line-height: 1.7;
-    color: var(--muted);
-  }
-
-  .sources a {
-    color: inherit;
-  }
-
-  @media (max-width: 820px) {
-    .hero {
-      grid-template-columns: 1fr;
-      padding: 40px 26px;
-    }
-
-    .section {
-      padding: 40px 26px;
-    }
-
-    .flow,
-    .stats,
-    .split {
-      grid-template-columns: 1fr;
-    }
-
-    .arrow {
-      transform: rotate(90deg);
-      justify-self: center;
-    }
-
-    .cta {
-      flex-direction: column;
-      align-items: flex-start;
-      padding: 28px 26px;
-    }
-
-    .sources {
-      padding: 20px 26px;
-    }
-  }
+}
 </style>
 </head>
 
 <body>
 
-<main class="page">
+<header class="topbar">
+  <div class="top-inner">
+    <a class="brand" href="infographic.html">
+      THE PASSAIC HEAT MINE
+    </a>
 
-  <section class="hero">
+    <nav class="toplinks">
+      <a href="#how-it-works">The idea</a>
+      <a href="heat-mine.html">Read the Project ↗</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+
     <div>
-      <div class="eyebrow">ECON 238W • Batsh!t Environmental Idea</div>
+      <div class="eyebrow">
+        ECON 238W · ENVIRONMENTAL ECONOMICS · FALL 2026
+      </div>
 
-      <h1>The Passaic<br>Heat Mine</h1>
+      <h1>
+        The Passaic<br>
+        <em>Heat Mine.</em>
+      </h1>
 
-      <p class="sub">
-        We polluted the river for 150 years. What if it heated Newark for the next 150?
+      <p class="dek">
+        We polluted the river for 150 years.
+        What if it heated Newark for the next 150?
       </p>
 
-      <div class="hero-note">
-        The pitch: turn a notorious Superfund river into part of Newark's heating infrastructure.
+      <div class="byline">
+        BY OLIVIA GUADALUPE · UNIVERSITY OF ROCHESTER
+      </div>
+
+      <div class="hero-actions">
+        <a class="button primary" href="#how-it-works">
+          Explore the Idea ↓
+        </a>
+
+        <a class="button outline" href="heat-mine.html">
+          Read the Full Essay ↗
+        </a>
       </div>
     </div>
 
-    <div class="patrick-card">
-
-      <!-- CHANGE THIS IMAGE NAME TO WHATEVER YOU UPLOAD TO GITHUB -->
-     <img src="patrick.png" alt="Patrick Star holding a hammer">
-
-      <div class="patrick-caption">
-        <span>My engineering department</span>
-        <span>“hear me out”</span>
+    <div class="patrick-wrap">
+      <div class="patrick-card">
+        <img
+          src="patrick.png"
+          alt="Patrick Star holding a hammer"
+        >
       </div>
     </div>
-  </section>
 
+  </div>
+</section>
 
-  <section class="section">
+<section class="metric-band">
+  <div class="metrics">
+
+    <div class="metric">
+      <strong>2.3 MW</strong>
+      <span>
+        Proposed pilot heating capacity,
+        inspired by London's Kingston Heights.
+      </span>
+    </div>
+
+    <div class="metric">
+      <strong>≈ $90K</strong>
+      <span>
+        Potential annual heating-energy savings
+        at COP 4, before other project costs.
+      </span>
+    </div>
+
+    <div class="metric">
+      <strong>≈ 1,320</strong>
+      <span>
+        Metric tons of CO₂ potentially avoided
+        each year under the modeled scenario.
+      </span>
+    </div>
+
+  </div>
+</section>
+
+<main class="content">
+
+  <section class="section" id="how-it-works">
+
+    <div class="kicker">01 / THE CONCEPT</div>
+
     <h2>How would this even work?</h2>
 
-    <p class="section-lede">
+    <p class="lede">
       Not by pumping Passaic water into people's apartments.
-      The river water and building water stay completely separate.
+      The river water and building water stay completely
+      separate. The river is a source of low-temperature
+      heat, not drinking water.
     </p>
 
-    <div class="flow">
+    <div class="steps">
 
       <div class="step">
-        <span class="num">01 • River</span>
-        <strong>58°F Passaic water</strong>
+        <div class="num">STEP 01 · THE RIVER</div>
+        <h3>58°F river water</h3>
         <p>
-          Water passes through filtration and a heat exchanger.
+          Passaic water flows through filtration and
+          a heat exchanger, transferring heat without
+          entering the buildings.
         </p>
       </div>
 
-      <div class="arrow">→</div>
-
       <div class="step">
-        <span class="num">02 • Heat pump</span>
-        <strong>2.3 MW pilot</strong>
+        <div class="num">STEP 02 · THE TECHNOLOGY</div>
+        <h3>2.3 MW heat pump</h3>
         <p>
-          Electricity concentrates low-temperature river heat.
+          Electricity concentrates low-temperature heat.
+          At COP 4, one unit of electricity delivers
+          four units of useful heat.
         </p>
       </div>
 
-      <div class="arrow">→</div>
-
       <div class="step">
-        <span class="num">03 • Newark</span>
-        <strong>Heat + cooling</strong>
+        <div class="num">STEP 03 · THE CITY</div>
+        <h3>Heat + cooling</h3>
         <p>
-          A separate closed loop serves nearby riverfront buildings.
+          A separate closed loop delivers heating to
+          nearby riverfront buildings, with potential
+          cooling use in warmer months.
         </p>
       </div>
 
     </div>
   </section>
 
-
   <section class="section">
 
-    <h2>The numbers that made me stop laughing at my own idea</h2>
+    <div class="kicker">02 / THE TRADEOFF</div>
 
-    <p class="section-lede">
-      A Kingston Heights-sized pilot operating at COP 4 under my back-of-the-envelope assumptions:
+    <h2>
+      It sounds ridiculous.<br>
+      Until you do the math.
+    </h2>
+
+    <p class="lede">
+      For a 2.3 MW pilot operating at 4,000 equivalent
+      full-load hours, the estimate is 9,200 MWh of
+      useful heat annually. But efficiency alone
+      doesn't guarantee a good investment.
     </p>
 
-    <div class="stats">
+    <div class="two-col">
 
-      <div class="stat">
-        <span class="big">9,200</span>
-        <strong>MWh / year</strong>
-        <p>
-          Useful heat from a 2.3 MW system operating at the equivalent of
-          4,000 full-capacity hours.
-        </p>
-      </div>
-
-      <div class="stat">
-        <span class="big">≈ $90K</span>
-        <strong>energy-cost savings</strong>
-        <p>
-          Compared with my 90%-efficient natural-gas boiler scenario at COP 4.
-        </p>
-      </div>
-
-      <div class="stat">
-        <span class="big">≈ 1,320</span>
-        <strong>metric tons CO₂ avoided</strong>
-        <p>
-          Estimated annual difference using New Jersey's electricity-generation emissions average.
-        </p>
-      </div>
-
-    </div>
-  </section>
-
-
-  <section class="section">
-
-    <div class="split">
-
-      <div class="panel">
+      <div class="feature light">
+        <div class="small">THE OPPORTUNITY</div>
         <h3>Why this might actually work</h3>
-
         <p>
-          River-source heat pumps already exist. Dense waterfront development
-          can spread fixed costs across multiple buildings. The same network
-          can heat in winter and cool in summer. And as New Jersey's grid gets
-          cleaner, the system gets cleaner too.
+          River-source heat pumps already operate
+          elsewhere. Dense riverfront developments
+          could share infrastructure costs, use the
+          network for heating and cooling, and benefit
+          as New Jersey's electric grid gets cleaner.
         </p>
       </div>
 
-      <div class="panel catch">
+      <div class="feature dark">
+        <div class="small">THE REALITY CHECK</div>
         <h3>The giant, expensive catch</h3>
-
         <p>
-          Efficient does not automatically mean economical. Pipes, intakes,
-          filters, maintenance, building retrofits, ecological risk, and
-          shared-infrastructure failures could erase the savings. That is why
-          I would start with one pilot in new riverfront development.
+          Pipes, intakes, filtration, maintenance,
+          construction, and ecological monitoring
+          could erase energy savings. That's why
+          the proposal starts with one pilot—not
+          an overhaul of Newark.
         </p>
       </div>
 
     </div>
   </section>
-
-
-  <section class="quote">
-    <p>
-      We spent more than 150 years dumping part of the cost of economic progress into the Passaic.
-      <strong>
-        Maybe it is finally worth asking what the river could give back.
-      </strong>
-    </p>
-  </section>
-
-
-  <section class="cta">
-
-    <div>
-      <strong>Olivia Guadalupe • ECON 238W</strong>
-
-      <small>
-        Full project: calculations, externalities, Chesterton's Fence,
-        environmental justice, and what could go horribly wrong.
-      </small>
-    </div>
-
-    <!-- CHANGE THIS LINK TO YOUR ACTUAL FULL PROJECT PAGE -->
-   <a class="button" href="heat-mine.html">
-  Read the full project →
-</a>
-  </section>
-
-
-  <footer class="sources">
-
-    <strong>Key sources:</strong>
-
-    <a href="https://assets.publishing.service.gov.uk/media/5ab0400fe5274a5e1d62d837/Heat_Network_Case_Study_Brochure.pdf">
-      Kingston Heights
-    </a>
-    ·
-
-    <a href="https://www.weather.gov/marfc/WaterTemperatureTables">
-      NWS water temperature
-    </a>
-    ·
-
-    <a href="https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a">
-      EIA electricity prices
-    </a>
-    ·
-
-    <a href="https://www.eia.gov/dnav/ng/ng_pri_sum_dcu_snj_m.htm">
-      EIA natural gas
-    </a>
-    ·
-
-    <a href="https://www.eia.gov/electricity/state/newjersey/">
-      NJ electricity profile
-    </a>
-    ·
-
-    <a href="https://waterdata.usgs.gov/nwis/uv?legacy=1&site_no=01389500">
-      USGS Passaic flow
-    </a>
-    ·
-
-    <a href="https://www.epa.gov/urbanwaterspartners/urban-waters-and-passaic-rivernewark-new-jersey">
-      EPA Passaic/Newark
-    </a>
-
-  </footer>
 
 </main>
+
+<section class="quote">
+  <div class="quote-inner">
+
+    <div class="kicker">THE BIGGER QUESTION</div>
+
+    <p>
+      We spent more than 150 years dumping part of
+      the cost of economic progress into the Passaic.
+      <em>
+        Maybe it is finally worth asking what
+        the river could give back.
+      </em>
+    </p>
+
+  </div>
+</section>
+
+<section class="cta">
+  <div class="cta-inner">
+
+    <div>
+      <div class="kicker">THE FULL PROJECT</div>
+
+      <h2>There's a lot more to the story.</h2>
+
+      <p>
+        Explore the calculations, environmental
+        externalities, Chesterton's Fence,
+        who benefits and who pays, and what
+        could go horribly wrong.
+      </p>
+    </div>
+
+    <a class="button" href="heat-mine.html">
+      Read the Full Essay ↗
+    </a>
+
+  </div>
+</section>
+
+<footer class="footer">
+
+  <div class="footer-inner">
+
+    <div>
+      <strong>THE PASSAIC HEAT MINE</strong>
+      <div style="margin-top:7px">
+        Olivia Guadalupe · University of Rochester · 2026
+      </div>
+    </div>
+
+    <div>
+      <a href="heat-mine.html">Full Essay ↗</a>
+      &nbsp; · &nbsp;
+      <a href="https://oguadalupe07.github.io/econ238-portfolio/">
+        Portfolio ↗
+      </a>
+    </div>
+
+  </div>
+
+  <div class="footer-inner" style="
+    display:block;
+    margin-top:14px;
+    padding-top:14px;
+    border-top:1px solid #ffffff22;
+  ">
+
+    <div class="source-links">
+
+      <a href="https://assets.publishing.service.gov.uk/media/5ab0400fe5274a5e1d62d837/Heat_Network_Case_Study_Brochure.pdf">
+        Kingston Heights
+      </a>
+
+      <a href="https://www.weather.gov/marfc/WaterTemperatureTables">
+        NWS river temperatures
+      </a>
+
+      <a href="https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a">
+        EIA electricity prices
+      </a>
+
+      <a href="https://www.eia.gov/dnav/ng/ng_pri_sum_dcu_snj_m.htm">
+        EIA natural gas
+      </a>
+
+      <a href="https://www.eia.gov/electricity/state/newjersey/">
+        NJ electricity profile
+      </a>
+
+      <a href="https://www.epa.gov/urbanwaterspartners/urban-waters-and-passaic-rivernewark-new-jersey">
+        EPA Passaic River
+      </a>
+
+    </div>
+  </div>
+
+</footer>
 
 </body>
 </html>
