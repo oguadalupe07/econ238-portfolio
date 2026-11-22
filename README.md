@@ -7,5 +7,5 @@
 - [Assignment 9: Protected, But Powerless?](protected-but-powerless.md)
 - [Assignment 10: The Garbage Plate Mandate](garbage-plate-mandate.html)
 - [Assignment 11: The Passaic Heat Mine](infographic.html)
-- [Assignment 12: Who Gets to Make a Mess?](https://oliviaguadalupe.substack.com/p/the-river-we-inherited)
+- [Assignment 12: Who Gets to Make a Mess?] (https://oliviaguadalupe.substack.com/p/who-gets-to-make-a-mess?r=9bvygl&utm_campaign=post&utm_medium=web))
 
